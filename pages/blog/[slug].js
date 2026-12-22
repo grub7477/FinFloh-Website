@@ -105,7 +105,7 @@ const RelatedPost = ({ post }) => (
         <h4 dangerouslySetInnerHTML={{ __html: post?.title }}></h4>
       </a>
       <div>{post?.date}</div>
-      
+
       {/* <div
         className="related-post-excerpt"
         dangerouslySetInnerHTML={{ __html: post?.excerpt }}
@@ -134,7 +134,7 @@ const Post = ({ post }) => {
   const rewriteContentUrls = (html) => {
     if (!html) return html;
     let updated = html.replace(
-      /https:\/\/blog\.finfloh\.com/g,
+      /https?:\/\/blog\.finfloh\.com(?!\/wp-)/g,
       "https://finfloh.com/blog",
     );
 
@@ -234,7 +234,7 @@ const Post = ({ post }) => {
   return (
     <WebsiteLayout>
       <HeadComponent
-        title={post?.title}
+        title={post?.metaTitle || post?.title}
         description={post?.description}
         canonicalUrl={post?.canonical_url}
       />
@@ -253,7 +253,6 @@ const Post = ({ post }) => {
                 ></div>
               </div>
               <div className="blog-header-middle">
-            
                 <h1
                   style={{ color: "#fff" }}
                   dangerouslySetInnerHTML={{ __html: post?.title }}
@@ -266,7 +265,7 @@ const Post = ({ post }) => {
           </div>
           <div className="blog-post-body-with-sidebar">
             <div className="blog-imgAndContents">
-            <div className="blog-header-end">
+              <div className="blog-header-end">
                 <img
                   src={post?.authorDetail?.avatarURL}
                   alt="blog post finfloh"
@@ -274,7 +273,9 @@ const Post = ({ post }) => {
                 <div class="blog-author">
                   <p className="blog-author__highlight">Author</p>
                   <p
-                    dangerouslySetInnerHTML={{ __html: post?.authorDetail?.name }}
+                    dangerouslySetInnerHTML={{
+                      __html: post?.authorDetail?.name,
+                    }}
                   ></p>
                 </div>
               </div>
@@ -285,38 +286,36 @@ const Post = ({ post }) => {
                 }}
               ></div>
 
-            <RelatedPosts posts={post?.relatedPosts} />
+              <RelatedPosts posts={post?.relatedPosts} />
 
-            {/* newsletters section */}
+              {/* newsletters section */}
 
-            <div
-              className="about-calculate-container"
-            >
-              <div className="about-calculate-content">
-                <p
-                  className="about-calculate-heading"
-                  style={{ color: "#fff" }}
-                >
-                  Take Control of Your <br /> Order-to-Cash Journey Today!
-                </p>
-              </div>
-              <div className="cal-btn">
-                <a
-                  target="_blank"
-                  // className="quote_anchor"
-                  href={
-                    "https://finfloh.com/book-a-demo?utm_source=blog_page_cta&utm_medium=finfloh_website"
-                  }
-                >
-                  <button className="quote-roi-btn">
-                    Talk to us
-                    <img src="/images/Redirect-roi.svg" alt="redirect-logo" />
-                  </button>
-                </a>
+              <div className="about-calculate-container">
+                <div className="about-calculate-content">
+                  <p
+                    className="about-calculate-heading"
+                    style={{ color: "#fff" }}
+                  >
+                    Take Control of Your <br /> Order-to-Cash Journey Today!
+                  </p>
+                </div>
+                <div className="cal-btn">
+                  <a
+                    target="_blank"
+                    // className="quote_anchor"
+                    href={
+                      "https://finfloh.com/book-a-demo?utm_source=blog_page_cta&utm_medium=finfloh_website"
+                    }
+                  >
+                    <button className="quote-roi-btn">
+                      Talk to us
+                      <img src="/images/Redirect-roi.svg" alt="redirect-logo" />
+                    </button>
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
-            {<ProductSidebar/>}
+            {<ProductSidebar />}
           </div>
         </div>
       </div>

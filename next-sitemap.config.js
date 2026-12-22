@@ -23,7 +23,7 @@ module.exports = {
 
   transform: async (config, path) => {
     // Drop time entirely, use only date (YYYY-MM-DD) - safest for SEO sitemaps
-    const lastmod = new Date().toISOString().split('T')[0];
+    const lastmod = new Date().toISOString().split("T")[0];
 
     // Give homepage priority 1
     if (path === "/") {
@@ -47,33 +47,26 @@ module.exports = {
   additionalPaths: async (config) => {
     const paths = [];
     let page = 1;
-    let hasMore = true;
+    let totalPages = 1;
 
-    while (hasMore) {
+    do {
       const res = await fetch(
         `https://blogfinflohcom.wpcomstaging.com/wp-json/wp/v2/posts?per_page=100&page=${page}&_fields=slug,modified`,
       );
+      if (!res.ok) throw new Error(`Sitemap: WordPress returned ${res.status}`);
+      totalPages = Number(res.headers.get("x-wp-totalpages"));
 
-      if (!res.ok) break;
-
-      const posts = await res.json();
-      if (posts.length === 0) {
-        hasMore = false;
-        break;
-      }
-
-      posts.forEach((post) => {
+      (await res.json()).forEach((post) => {
         paths.push({
           loc: `/blog/${post.slug}`,
           changefreq: "weekly",
           priority: 0.65,
-          lastmod: post.modified.split('T')[0],
+          lastmod: post.modified.split("T")[0],
         });
       });
 
       page++;
-      if (posts.length < 100) hasMore = false;
-    }
+    } while (page <= totalPages);
 
     return paths;
   },
